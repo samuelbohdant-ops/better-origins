@@ -336,4 +336,4 @@ Better Origins is made by **Samulele_borsuk** and is a modified version of **[Or
 
 Licensed under the **GNU LGPL v3.0**, the same as Origins (NeoForge). Full source code: [GitHub](https://github.com/samuelbohdant-ops/better-origins). Bug reports: [Issues](https://github.com/samuelbohdant-ops/better-origins/issues).
 
-**Early version:** things may still change between versions.
+**Beta:** things may still change between versions.
