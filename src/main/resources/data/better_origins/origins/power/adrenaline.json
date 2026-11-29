@@ -12,7 +12,7 @@
       {
         "type": "origins:xp_levels",
         "comparison": ">=",
-        "compare_to": 10
+        "compare_to": 7
       }
     ]
   },
@@ -29,12 +29,12 @@
       {
         "type": "origins:change_resource",
         "resource": "better_origins:adrenaline_timer",
-        "change": 2400,
+        "change": 900,
         "operation": "set"
       },
       {
         "type": "origins:add_xp",
-        "levels": -10
+        "levels": -7
       },
       {
         "type": "origins:heal",

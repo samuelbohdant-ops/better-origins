@@ -63,7 +63,7 @@
             "type": "origins:apply_effect",
             "effect": {
               "id": "minecraft:levitation",
-              "duration": 60,
+              "duration": 100,
               "amplifier": 2
             }
           }

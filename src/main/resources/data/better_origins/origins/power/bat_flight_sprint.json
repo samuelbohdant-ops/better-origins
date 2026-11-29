@@ -9,6 +9,22 @@
       },
       {
         "type": "origins:sprinting"
+      },
+      {
+        "type": "origins:or",
+        "conditions": [
+          {
+            "type": "origins:not",
+            "condition": {
+              "type": "origins:daytime"
+            }
+          },
+          {
+            "type": "origins:dimension",
+            "dimension": "minecraft:overworld",
+            "inverted": true
+          }
+        ]
       }
     ]
   },

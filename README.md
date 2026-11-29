@@ -19,7 +19,7 @@ add new origins.
   shadow veil, pounce and more).
 - **New origins:** Road Runner (super speed, stuns), Cave Worm (miner, toxic parasites) and Angel (blessings for
   itself or for everyone nearby).
-- **New origin:** Superior Bat: flies at night, sees mobs and players through walls with Echolocation, burns in
+- **New origin:** Superior Bat: flies day and night (faster at night), sees mobs and players through walls with Echolocation, burns in
   the sun.
 - **New origin:** The Perfect Human, with the Adrenaline ability (own sounds, firework burst and red screen effect).
 - **Elytrian Wind Charge:** throw up to 3 Breeze wind charges, each recharging in 10 seconds.

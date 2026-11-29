@@ -39,8 +39,8 @@ import java.util.UUID;
  * Client side of The Perfect Human's Adrenaline (sounds + visual effects).
  *
  * It reads the "better_origins:adrenaline_timer" resource that Origins already syncs to every client:
- *   0 = ready, 2400..1801 = Adrenaline (30 s), 1800..1 = crash (90 s).
- * - Timer jumps up to ~2400 on any nearby player -> black & red firework burst + smoke around them (everyone sees it).
+ *   0 = ready, 900..301 = Adrenaline (30 s), 300..1 = crash (15 s).
+ * - Timer jumps up to ~900 on any nearby player -> black & red firework burst + smoke around them (everyone sees it).
  * - The local player: red fog at the screen edges for the whole 30 s, full while the activation sound plays (2.4 s)
  *   then slowly fading until Adrenaline ends;
  *   the heartbeat loop during the 30 s, the crash sound when the crash starts.
@@ -50,7 +50,8 @@ import java.util.UUID;
 public final class AdrenalineClient {
     private static final ResourceLocation TIMER_POWER = ResourceLocation.fromNamespaceAndPath(BetterOriginsIds.CONTENT_NS, "adrenaline_timer");
     private static final ResourceLocation VIGNETTE = ResourceLocation.fromNamespaceAndPath(BetterOriginsIds.CONTENT_NS, "textures/gui/adrenaline_vignette.png");
-    private static final int ACTIVE_ABOVE = 1800;          // timer > 1800 = Adrenaline
+    private static final int ACTIVE_ABOVE = 300;           // timer > 300 = Adrenaline
+    private static final int MAX_TIMER = 900;             // adrenaline_timer max (30 s Adrenaline + 15 s crash)
     private static final float VIGNETTE_SECONDS = 2.4F;    // full strength while adrenaline_activate.ogg plays
     private static final int RED = 0xB3312C;               // firework red (red dye)
     private static final int DARK_RED = 0x5A0E0E;
@@ -59,6 +60,7 @@ public final class AdrenalineClient {
     private static final Map<UUID, Integer> LAST_VALUES = new HashMap<>();
     private static long vignetteStart = -1;
     private static RushSound rushSound;
+    private static long nextRushTry;
 
     private AdrenalineClient() {
     }
@@ -81,6 +83,7 @@ public final class AdrenalineClient {
             LAST_VALUES.clear();
             stopRush();
             vignetteStart = -1;
+            nextRushTry = 0;
             return;
         }
         Map<UUID, Integer> seen = new HashMap<>();
@@ -91,11 +94,11 @@ public final class AdrenalineClient {
             Integer before = LAST_VALUES.get(player.getUUID());
             if (before == null) continue; // first time we see this player: just remember the value
             boolean isSelf = player == self;
-            if (now > 2300 && now > before + 200) {           // Adrenaline just triggered
+            if (now > 800 && now > before + 200) {            // Adrenaline just triggered
                 burst(level, player);
                 if (isSelf) {
                     vignetteStart = System.nanoTime();
-                    startRush(minecraft);
+                    startRush(minecraft, level);
                 }
             } else if (isSelf && before > ACTIVE_ABOVE && now <= ACTIVE_ABOVE && now > 0) {   // crash starts
                 stopRush();
@@ -104,9 +107,16 @@ public final class AdrenalineClient {
         }
         LAST_VALUES.clear();
         LAST_VALUES.putAll(seen);
-        // stop the heartbeat if Adrenaline is over for any reason (crash, death, origin changed, respawn)
+        // the heartbeat follows the timer: it plays for the whole Adrenaline even if the trigger was missed
+        // (late sync, player not seen yet) or the sound engine dropped it, and stops when Adrenaline is over
+        // for any reason (crash, death, origin changed, respawn)
         int mine = seen.getOrDefault(self.getUUID(), -1);
-        if (rushSound != null && (mine <= ACTIVE_ABOVE || !self.isAlive())) stopRush();
+        boolean active = mine > ACTIVE_ABOVE && self.isAlive();
+        if (!active) {
+            if (rushSound != null) stopRush();
+        } else if ((rushSound == null || !minecraft.getSoundManager().isActive(rushSound)) && level.getGameTime() >= nextRushTry) {
+            startRush(minecraft, level);
+        }
     }
 
     // ---------- particles ----------
@@ -128,8 +138,9 @@ public final class AdrenalineClient {
     }
 
     // ---------- heartbeat ----------
-    private static void startRush(Minecraft minecraft) {
+    private static void startRush(Minecraft minecraft, ClientLevel level) {
         stopRush();
+        nextRushTry = level.getGameTime() + 20; // retry at most once a second (e.g. sounds muted)
         rushSound = new RushSound();
         minecraft.getSoundManager().play(rushSound);
     }
@@ -178,7 +189,7 @@ public final class AdrenalineClient {
         }
         float t = (System.nanoTime() - vignetteStart) / 1_000_000_000F;
         // remaining part of the 30 s (1 at the start -> 0 when Adrenaline ends), smoothed between ticks
-        float remaining = Mth.clamp((timer - ACTIVE_ABOVE - deltaTracker.getGameTimeDeltaPartialTick(false)) / (float) (2400 - ACTIVE_ABOVE), 0F, 1F);
+        float remaining = Mth.clamp((timer - ACTIVE_ABOVE - deltaTracker.getGameTimeDeltaPartialTick(false)) / (float) (MAX_TIMER - ACTIVE_ABOVE), 0F, 1F);
         float alpha;
         if (t < 0.15F) alpha = t / 0.15F;                                   // quick fade in
         else if (t < VIGNETTE_SECONDS) alpha = 1F;                          // full while the activation sound plays

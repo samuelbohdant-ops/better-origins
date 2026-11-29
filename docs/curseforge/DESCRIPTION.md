@@ -98,7 +98,7 @@ You have access to an additional 27 slots of inventory, like a small chest, whic
 
 ![Levitation Burst](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/levitation_burst.png)
 
-Make mobs and players within 5 blocks levitate for 3 seconds, except Shulk and pets; the area lights up purple. 8 second cooldown. **Key: `H`**
+Make mobs and players within 5 blocks levitate for 5 seconds, except Shulk and pets; the area lights up purple. 8 second cooldown. **Key: `H`**
 
 ![Float](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/shulk_float.png)
 
@@ -124,7 +124,7 @@ Hover in the air for up to 15 seconds: hold jump to rise, sneak to descend. The 
 
 ![Pounce](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/pounce.png)
 
-Leap forcefully where you are looking, leaving a white trail behind you. 3 second cooldown, costs a little hunger. **Key: `G`**
+Leap forcefully where you are looking, leaving a white trail behind you. 2.25 second cooldown, costs a little hunger. **Key: `G`**
 
 **Other traits:**
 
@@ -186,11 +186,11 @@ Toggle for up to 15 seconds: mobs, players and pets within 6 blocks (not your pe
 
 ![Adrenaline](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/adrenaline.png)
 
-When you are about to die, if you have at least 10 experience levels and Adrenaline is ready, it triggers by itself and uses 10 levels: you go back to about 5 hearts, you are invincible for 5 s, Regeneration II for 30 s; for 15 s Strength III, Speed III, Jump Boost III, full night vision, +200% swim speed and no knockback; for 30 s +50% mining speed. Then comes the crash: for 90 s you lose all bonuses (except the 11th heart). The bar shows Adrenaline in red and the crash in blue; when it is empty, Adrenaline is ready again. If you die, it is ready again right away. **Triggers by itself**
+When you are about to die, if you have at least 7 experience levels and Adrenaline is ready, it triggers by itself and uses 7 levels: you go back to about 5 hearts, you are invincible for 5 s, Regeneration II for 30 s; for 15 s Strength III, Speed III, Jump Boost III, full night vision, +200% swim speed and no knockback; for 30 s +50% mining speed. Then comes the crash: for 15 s you lose all bonuses (except the extra hearts). The bar shows Adrenaline in red and the crash in blue; when it is empty, Adrenaline is ready again. If you die, it is ready again right away. **Triggers by itself**
 
 **Other traits:**
 
-- **Strong Heart:** You have 11 hearts instead of 10. This bonus is always kept.
+- **Strong Heart:** You have 12 hearts instead of 10. This bonus is always kept.
 - **Perfect Body:** +20% speed, higher jump (+20%), +20% mining speed, +150% swim speed, -20% knockback, +1.5 block reach for blocks and creatures.
 - **Quick Healing:** All healing you receive is 10% stronger, natural regeneration included.
 - **Intense Metabolism:** You get hungry 25% faster.
@@ -240,11 +240,11 @@ Shoot a small fireball where you are looking. 3 second cooldown. **Key: `G`**
 
 ![Superior Bat](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/origins/superior_bat.png)
 
-*A creature of the night. When the sun goes down it takes to the sky and hears every heartbeat around it, but daylight burns its skin and weakens its blows.*
+*A creature of the night. It rules the night sky and hears every heartbeat around it; it can fly by day too, but more slowly, while daylight burns its skin and weakens its blows.*
 
 ![Night Wings](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/bat_flight.png)
 
-At night (and always outside the Overworld) double-jump to fly for up to 30 seconds; sprint while flying to go much faster. The time recharges while you are not flying. Flying costs extra hunger. If your flight ends in the air you glide down for 7 seconds. **Double-jump to fly**
+Double-jump to fly for up to 30 seconds; sprint while flying to go much faster. By day in the Overworld sprinting in flight is about a third slower. The time recharges while you are not flying. Flying costs extra hunger. If your flight ends in the air you glide down for 7 seconds. **Double-jump to fly**
 
 ![Echolocation](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/bat_echo.png)
 
@@ -297,7 +297,7 @@ Toggle: you get +15% speed, +20% attack speed, +15% damage, Resistance I and Reg
 
 ![Blessing: Others](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/angel_altruist.png)
 
-Toggle: the 3 blessings chosen in the blessing menu go to every player and pet within 10 blocks, you included, and the area lights up. With both blessings on the time runs out twice as fast. After switching everything off you must wait 30 seconds. **Key: `H`**
+Toggle: the 3 blessings chosen in the blessing menu go to every player and pet within 10 blocks, you included, and the area lights up. With both blessings on the time runs out twice as fast. After switching everything off you must wait 10 seconds. **Key: `H`**
 
 ![Blessing Menu](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/angel_blessing_menu.png)
 

@@ -1,0 +1,26 @@
+{
+  "type": "origins:modify_air_speed",
+  "hidden": true,
+  "condition": {
+    "type": "origins:and",
+    "conditions": [
+      {
+        "type": "origins:creative_flying"
+      },
+      {
+        "type": "origins:sprinting"
+      },
+      {
+        "type": "origins:daytime"
+      },
+      {
+        "type": "origins:dimension",
+        "dimension": "minecraft:overworld"
+      }
+    ]
+  },
+  "modifier": {
+    "value": -0.06,
+    "operation": "multiply_total_multiplicative"
+  }
+}

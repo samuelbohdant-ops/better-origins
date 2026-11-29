@@ -2,6 +2,19 @@
 
 All versions are for Minecraft 1.21.1 (NeoForge). File names: `better_origins-1.21.1-<version>.jar`.
 
+## 0.9.3
+- Shulk: Levitation Burst makes the targets levitate for 5 seconds (was 3).
+- The Perfect Human: Adrenaline costs 7 levels (was 10) and the crash lasts 15 s (was 90 s), so Adrenaline is ready
+  again 45 s after it triggers (was 2 minutes); 12 hearts (was 11).
+- The Perfect Human: the Adrenaline bar is red for the whole Adrenaline and blue only for the crash; the heartbeat
+  now plays for the whole Adrenaline even if its start was missed, and no longer uses a streaming sound channel.
+- Feline: Pounce cooldown 2.25 s (was 3 s).
+- Superior Bat: can also fly during the day in the Overworld; by day sprinting in flight is about a third slower
+  (normal flight speed is the same as at night). Burning in the sun and weaker hits by day stay.
+- Angel: wait 10 s after switching the blessings off (was 30 s).
+- Fix: Cave Worm's Earth's Embrace and Exposed healing powers did not load (the healing modifier now accepts a
+  single modifier as well as a list, like the other powers).
+
 ## 0.9.2
 - Road Runner: a whoosh when you start sprinting with Speed Burst, then a rushing-wind loop that gets louder the
   faster you run.

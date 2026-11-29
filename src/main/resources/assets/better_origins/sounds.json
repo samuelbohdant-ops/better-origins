@@ -8,10 +8,7 @@
   "adrenaline_rush": {
     "subtitle": "subtitles.better_origins.adrenaline_rush",
     "sounds": [
-      {
-        "name": "better_origins:adrenaline_rush",
-        "stream": true
-      }
+      "better_origins:adrenaline_rush"
     ]
   },
   "adrenaline_crash": {
