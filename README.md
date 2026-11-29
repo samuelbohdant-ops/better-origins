@@ -2,7 +2,7 @@
 
 # Better Origins (NeoForge 1.21.1)
 
-**Alpha** — things may still change between versions.
+**Beta** — things may still change between versions.
 
 Better Origins is a reworked version of **Origins** for NeoForge. At the start of the game you choose an
 *origin*: each one has its own abilities, buffs and weaknesses. Origins can be changed with the `Orb of Origin`
