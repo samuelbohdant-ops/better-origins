@@ -1,31 +1,35 @@
 ![Better Origins logo](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/src/main/resources/logo.png)
 
-## Better Origins
+# ✨ Better Origins ✨
 
-A reworked version of **Origins** for NeoForge 1.21.1. At the start of the game you choose an *origin*: each one has its own abilities, buffs and weaknesses. Origins can be changed with the Orb of Origin and customised with datapacks.
+> **Pick who you are... then go bend the rules of Minecraft a little.** 🔥🦇🕷️🌊
 
-**Better Origins replaces Origins (NeoForge): install one or the other, not both.** It keeps the same internal ID, so datapacks and addons made for Origins (NeoForge) keep working, including addons that add new origins.
+A reworked, bigger and shinier take on **Origins** for NeoForge 1.21.1! At the start of your world you choose an *origin*: run faster than anything alive, swim through lava, fly under the moon, bless your friends or come back from the edge of death with pure Adrenaline. Every origin has its own abilities, buffs and weaknesses, and you can switch with the Orb of Origin or customise everything with datapacks.
 
-## What's new compared to Origins
+> ⚠️ **Better Origins replaces Origins (NeoForge): install one or the other, not both.** It keeps the same internal ID, so datapacks and addons made for Origins (NeoForge) keep working, including addons that add new origins.
 
-- **Reworked origins:** Merling, Blazeborn, Elytrian, Enderian, Arachnid, Shulk, Phantom and Feline have new abilities, buffs and weaknesses.
-- **5 new origins:** The Perfect Human, Superior Bat, Road Runner, Cave Worm and Angel.
-- **New origin menu:** origins grouped by impact (Standard, Low, Medium, High), with a coloured background for each origin, plus new icons and ability bars.
-- **Custom sounds and effects** for many abilities, heard by nearby players.
-- **New enchantments:** Sun Protection and Evolved Gills (helmets).
-- **Up to 5 ability keys**, all rebindable.
-- **Fixes and performance:** origin bonuses no longer stay after changing origin, cooldowns reset on respawn, and less network traffic and work every tick.
-- Removed origin: Avian.
+## 🌟 What's new compared to Origins
 
-## Ability keys
+- 🔄 **Reworked origins:** Merling, Blazeborn, Elytrian, Enderian, Arachnid, Shulk, Phantom and Feline have new abilities, buffs and weaknesses.
+- 🆕 **5 brand-new origins:** The Perfect Human, Superior Bat, Road Runner, Cave Worm and Angel.
+- 🎨 **A whole new origin menu:** origins grouped by impact (Standard, Low, Medium, High), and every origin has its own coloured icon, name strip **and window**, plus new icons and ability bars.
+- 🔊 **Custom sounds and effects** for many abilities, heard by nearby players.
+- 📜 **New enchantments:** Sun Protection and Evolved Gills (helmets).
+- ⌨️ **Up to 5 ability keys**, all rebindable.
+- 🎒 **Your Shulk inventory survives origin swaps:** change origin and your Hoarder items wait safely until you are a Shulk again.
+- 🌋 **Lava-proof Blazeborn:** swim in lava like water and see 32 blocks through it, with no flames covering your screen.
+- ⚡ **Fixes and performance:** origin bonuses no longer stay after changing origin, cooldowns reset on respawn, and less network traffic and work every tick.
+- 🪦 Removed origin: Avian (rest in peace, bird friend).
+
+## ⌨️ Ability keys
 
 `G` first ability, `H` second, `N` third, `,` fourth, `.` fifth. You can change them in Options > Controls > Key Binds.
 
-# The origins
+# 🧬 The origins
 
 The **Human** is still there for an ordinary Minecraft experience, with no abilities and no weaknesses.
 
-## Low impact
+## 🟢 Low impact
 
 ![Road Runner](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/origins/road_runner.png)
 
@@ -35,7 +39,7 @@ The **Human** is still there for an ordinary Minecraft experience, with no abili
 
 Toggle for up to 30 seconds: walking +50%, sprinting 3 times faster, and you run up full blocks like slabs. Recharges while off. Uses a lot of hunger while on. **Key: `G`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Swift Legs:** You walk and sprint 20% faster.
 - **Fast Metabolism:** You get hungry 20% faster (300% more while Speed Burst is on).
@@ -57,7 +61,7 @@ You are able to climb up any kind of wall, not just ladders. **Key: `G` (on/off)
 
 Throw a cobweb. If it hits a creature or a player, it traps them in a real cobweb; if it hits a block, the cobweb drops and stays where it lands. 2 second cooldown. **Key: `H`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Master of Webs:** You navigate cobweb perfectly, and are able to climb in them. When you hit an enemy in melee, they get stuck in cobweb for a while. Non-arthropods stuck in cobweb will be sensed by you. You are able to craft cobweb from string.
 - **Arthropod:** You are an arthropod: Bane of Arthropods hurts you more.
@@ -78,7 +82,7 @@ Every 30 seconds, you can launch yourself about 40 blocks into the air. **Key: `
 
 Throw a Breeze's wind charge where you are looking. You store up to 3 and can throw them one after another; each used charge recharges in 10 seconds, one at a time. **Key: `H`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Winged:** You have Elytra wings without needing to equip any.
 - **Aerial Combatant:** You deal substantially more damage while in Elytra flight.
@@ -104,7 +108,7 @@ Make mobs and players within 5 blocks levitate for 5 seconds, except Shulk and p
 
 Hover in the air for up to 15 seconds: hold jump to rise, sneak to descend. The time recharges while you are not floating. **Key: `N`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Sturdy Skin:** Even without wearing armor, your skin provides natural protection.
 - **Strong Arms:** You are strong enough to break natural stones without using a pickaxe.
@@ -116,7 +120,7 @@ Hover in the air for up to 15 seconds: hold jump to rise, sneak to descend. The 
 
 ---
 
-## Medium impact
+## 🟡 Medium impact
 
 ![Feline](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/origins/feline.png)
 
@@ -126,7 +130,7 @@ Hover in the air for up to 15 seconds: hold jump to rise, sneak to descend. The 
 
 Leap forcefully where you are looking, leaving a white trail behind you. 2.25 second cooldown, costs a little hunger. **Key: `G`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Acrobatics:** You never take fall damage, no matter from which height you fall.
 - **Strong Ankles:** You are able to jump higher by jumping while sprinting.
@@ -146,7 +150,7 @@ Leap forcefully where you are looking, leaving a white trail behind you. 2.25 se
 
 Whenever you want, you may throw an ender pearl which deals no damage, allowing you to teleport. **Key: `G`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Hydrophobia:** You receive damage over time while in contact with water.
 - **Scared of Gourds:** You are afraid of pumpkins. For a good reason.
@@ -164,7 +168,7 @@ Whenever you want, you may throw an ender pearl which deals no damage, allowing 
 
 Toggle for up to 15 seconds: mobs, players and pets within 6 blocks (not your pets, not other Cave Worms) catch parasites that grow the longer they stay: damage that ignores armour (even on undead and spiders), slowness and darkness, deadly from level 6. 5 second cooldown after switching it off. **Key: `G`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Surface Digger:** Under the open sky you mine 10% faster.
 - **Deep Digger:** Under a roof, or in any other dimension, you mine 35% faster.
@@ -178,7 +182,7 @@ Toggle for up to 15 seconds: mobs, players and pets within 6 blocks (not your pe
 
 ---
 
-## High impact
+## 🔴 High impact
 
 ![The Perfect Human](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/origins/perfect_human.png)
 
@@ -188,7 +192,7 @@ Toggle for up to 15 seconds: mobs, players and pets within 6 blocks (not your pe
 
 When you are about to die, if you have at least 7 experience levels and Adrenaline is ready, it triggers by itself and uses 7 levels: you go back to about 5 hearts, you are invincible for 5 s, Regeneration II for 30 s; for 15 s Strength III, Speed III, Jump Boost III, full night vision, +200% swim speed and no knockback; for 30 s +50% mining speed. Then comes the crash: for 15 s you lose all bonuses (except the extra hearts). The bar shows Adrenaline in red and the crash in blue; when it is empty, Adrenaline is ready again. If you die, it is ready again right away. **Triggers by itself**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Strong Heart:** You have 12 hearts instead of 10. This bonus is always kept.
 - **Perfect Body:** +20% speed, higher jump (+20%), +20% mining speed, +150% swim speed, -20% knockback, +1.5 block reach for blocks and creatures.
@@ -207,7 +211,7 @@ When you are about to die, if you have at least 7 experience levels and Adrenali
 
 Your vision underwater is perfect. **Key: `G` (on/off)**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Gills:** You can breathe underwater, but not on land.
 - **Aqua Affinity:** You may break blocks underwater as others do on land.
@@ -226,7 +230,7 @@ Your vision underwater is perfect. **Key: `G` (on/off)**
 
 Shoot a small fireball where you are looking. 1.5 second cooldown. **Key: `G`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Fire Immunity:** You are immune to all types of fire damage and you never catch fire, so flames never cover your screen.
 - **Nether Inhabitant:** Your natural spawn will be in the Nether.
@@ -252,7 +256,7 @@ Double-jump to fly for up to 30 seconds; sprint while flying to go much faster. 
 
 Toggle at will: for up to 15 seconds you see the outline of every mob within 64 blocks and every player within 32 blocks, even through walls (only you see them), while your body glows with a white aura. The time recharges while it is off. **Key: `G`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Night Eyes:** You can see well in the dark.
 - **Night Hunter:** You are 15% faster at night (and always outside the Overworld).
@@ -276,7 +280,7 @@ Toggle at will: walk through solid blocks, except obsidian. You become transluce
 
 Toggle at will: become invisible for up to 30 seconds. The time recharges while you are visible. Needs more than 6 hunger and drains hunger. **Key: `H`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Fast Metabolism:** Each active form makes you hungry; with both, hunger drains twice as fast.
 - **Photoallergic:** In sunlight, unless invisible, you catch fire. Sun Protection on your helmet reduces it: I = you burn half the time, II = a quarter, III = never.
@@ -305,7 +309,7 @@ Toggle: the 3 blessings chosen in the blessing menu go to every player and pet w
 
 Press your 4th ability key to choose which 3 blessings you give to others. **Key: `,`**
 
-**Other traits:**
+**✨ Other traits:**
 
 - **Inner Light:** You can see a little in the dark.
 - **Grace:** You slowly regenerate health (half a heart every 5 seconds).
@@ -313,19 +317,19 @@ Press your 4th ability key to choose which 3 blessings you give to others. **Key
 
 ---
 
-## Requirements
+## 📦 Requirements
 
 - Minecraft 1.21.1
 - NeoForge 21.1.228 or newer
 - No other mods needed
 
-## Servers
+## 🖥️ Servers
 
 - Install Better Origins on the server **and** on every player's game.
 - Set `allow-flight=true` in `server.properties` (the Superior Bat flies).
 - Pre-generating the world (for example with Chunky) helps with fast flyers.
 
-## Credits
+## 💛 Credits
 
 Better Origins is made by **Samulele_borsuk** and is a modified version of **[Origins (NeoForge)](https://www.curseforge.com/minecraft/mc-mods/origins-neoforge)** by **IAFEnvoy** and contributors ([source](https://github.com/IAFEnvoy/Origins-NeoForge)), licensed under LGPL-3.0.
 
@@ -334,8 +338,16 @@ Better Origins is made by **Samulele_borsuk** and is a modified version of **[Or
 - **UltrusBot**: [Alternate Origin GUI](https://github.com/UltrusBot/AltOriginGui)
 - **ChrysanthCow**: [Apugli](https://github.com/MerchantCalico/apugli)
 
-## License and source
+## 📜 License and source
 
 Licensed under the **GNU LGPL v3.0**, the same as Origins (NeoForge). Full source code: [GitHub](https://github.com/samuelbohdant-ops/better-origins). Bug reports: [Issues](https://github.com/samuelbohdant-ops/better-origins/issues).
 
-**Beta:** things may still change between versions.
+> 🧪 **Beta:** things may still change between versions.
+
+## 💬 Tell us what you think!
+
+Found a bug, have an idea, or dreaming of a new origin? Drop it in the **comments** below or open an [Issue on GitHub](https://github.com/samuelbohdant-ops/better-origins/issues). Every message is read and helps shape the next versions! 💜
+
+## 🐰 Check my other mods! :3
+
+- ⚔️ **BetterEnd Weaponry**: [curseforge.com/minecraft/mc-mods/betterend-weaponry](https://www.curseforge.com/minecraft/mc-mods/betterend-weaponry)
