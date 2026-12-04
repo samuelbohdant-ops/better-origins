@@ -19,6 +19,10 @@ public final class BOPowers {
     public static final ResourceLocation ANGEL_MENU = id("angel_blessing_menu");
     public static final ResourceLocation BAT_FLIGHT = id("bat_flight");
     public static final ResourceLocation BAT_ECHO = id("bat_echo");
+    public static final ResourceLocation BLAZE_LAVA_VISION = id("blaze_lava_vision");
+    public static final ResourceLocation BLAZE_LAVA_SWIM = id("blaze_lava_swim");
+    /** Origins' own Fire Immunity (Blazeborn): with it the player never catches fire. */
+    public static final ResourceLocation FIRE_IMMUNITY = ResourceLocation.fromNamespaceAndPath("origins", "fire_immunity");
 
     private BOPowers() {
     }

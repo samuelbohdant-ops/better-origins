@@ -94,7 +94,7 @@ Throw a Breeze's wind charge where you are looking. You store up to 3 and can th
 
 ![Hoarder](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/shulker_inventory.png)
 
-You have access to an additional 27 slots of inventory, like a small chest, which keep the items on death. **Key: `G`**
+You have access to an additional 27 slots of inventory, like a small chest, which keep the items on death. If you change origin the items are kept safe and come back when you are a Shulk again. **Key: `G`**
 
 ![Levitation Burst](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/levitation_burst.png)
 
@@ -224,14 +224,16 @@ Your vision underwater is perfect. **Key: `G` (on/off)**
 
 ![Fireball](https://cdn.jsdelivr.net/gh/samuelbohdant-ops/better-origins@main/docs/curseforge/abilities/fireball.png)
 
-Shoot a small fireball where you are looking. 3 second cooldown. **Key: `G`**
+Shoot a small fireball where you are looking. 1.5 second cooldown. **Key: `G`**
 
 **Other traits:**
 
-- **Fire Immunity:** You are immune to all types of fire damage.
+- **Fire Immunity:** You are immune to all types of fire damage and you never catch fire, so flames never cover your screen.
 - **Nether Inhabitant:** Your natural spawn will be in the Nether.
 - **Hydrophobia:** You take damage over time while in water or rain.
 - **Nether Born:** You are 20% faster in the Nether (like Speed I).
+- **Lava Sight:** You can see up to 32 blocks through lava.
+- **Lava Swimmer:** You swim in lava like others swim in water, at the same speed, sprint-swimming included.
 - **Internal Heat:** The fire inside you burns energy: you get hungry faster.
 - **Nether Diet:** You can eat crimson and warped fungi.
 - **Fire Kinship:** Blazes and magma cubes don't attack you. If you hit one, it becomes hostile towards you for 15 seconds.
@@ -255,7 +257,7 @@ Toggle at will: for up to 15 seconds you see the outline of every mob within 64 
 - **Night Eyes:** You can see well in the dark.
 - **Night Hunter:** You are 15% faster at night (and always outside the Overworld).
 - **Light Body:** You take 50% less fall damage.
-- **Small Frame:** You have 2 fewer hearts.
+- **Small Frame:** You have 1 fewer heart.
 - **Photoallergic:** In sunlight, unless invisible, you catch fire. Sun Protection on your helmet reduces it: I = you burn half the time, II = a quarter, III = never.
 - **Daylight Weakness:** Under direct sunlight your attacks deal 25% less damage, even with Sun Protection.
 - **Thin Wings:** While flying you take 50% more damage from projectiles.

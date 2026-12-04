@@ -1,5 +1,6 @@
 package com.iafenvoy.origins.data.power.builtin.regular;
 
+import com.betterorigins.RecoverableInventories;
 import com.google.common.collect.ImmutableSet;
 import com.iafenvoy.origins.attachment.OriginDataHolder;
 import com.iafenvoy.origins.attachment.PowerHelper;
@@ -16,6 +17,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
@@ -44,7 +46,7 @@ public class InventoryPower extends Power implements Toggleable, MenuProvider {
             ContainerType.CODEC.optionalFieldOf("container_type", ContainerType.DISPENSER).forGetter(InventoryPower::getContainerType),
             Codec.BOOL.optionalFieldOf("drop_on_death", false).forGetter(InventoryPower::shouldDropOnDeath),
             ItemCondition.optionalCodec("drop_on_death_filter").forGetter(InventoryPower::getDropOnDeathFilter),
-            Codec.BOOL.optionalFieldOf("recoverable", true).forGetter(InventoryPower::isRecoverable),
+            Codec.BOOL.optionalFieldOf("recoverable", false).forGetter(InventoryPower::isRecoverable),
             KeySettings.CODEC.forGetter(InventoryPower::getKey)
     ).apply(i, InventoryPower::new));
     private final Component title;
@@ -98,6 +100,21 @@ public class InventoryPower extends Power implements Toggleable, MenuProvider {
     public void createComponents(ComponentCollector collector) {
         super.createComponents(collector);
         collector.add(new InventoryComponent(this.containerType.getSize()));
+    }
+
+    /** Recoverable: the items are kept when the power is lost (e.g. origin changed) and come back with it. */
+    @Override
+    public void grant(@NotNull OriginDataHolder holder) {
+        super.grant(holder);
+        if (this.recoverable && holder.getEntity() instanceof ServerPlayer player)
+            holder.getComponentFor(this, InventoryComponent.class).ifPresent(c -> RecoverableInventories.restore(player, this.getId(player.registryAccess()), c.getContainer()));
+    }
+
+    @Override
+    public void revoke(@NotNull OriginDataHolder holder) {
+        if (this.recoverable && holder.getEntity() instanceof ServerPlayer player)
+            holder.getComponentFor(this, InventoryComponent.class).ifPresent(c -> RecoverableInventories.store(player, this.getId(player.registryAccess()), c.getContainer()));
+        super.revoke(holder);
     }
 
     @Override

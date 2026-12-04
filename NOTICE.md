@@ -16,7 +16,8 @@ All of these were made for this project and are distributed under the same licen
 
 - Mod logo (drawing by Samulele_borsuk; the Orb of Origin texture comes from Origins).
 - Perfect Human, Feline, Bat Wing, Road Runner, Cave Worm and Angel emblem icons, status effect icons, Angel
-  blessing icons and menu, origin menu backgrounds, ability bar textures and icons,
+  blessing icons and menu, origin menu backgrounds, origin window backgrounds and frames (recoloured from the
+  Origins window), ability bar textures and icons,
   Shulk inventory frame, Adrenaline screen effect.
 - CurseForge page images in `docs/curseforge` (origin and ability banners, including new icons for Merling,
   Blazeborn, Elytrian, Enderian, Arachnid, Phantom and Shulk drawn for these images; a few ability icons come

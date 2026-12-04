@@ -15,6 +15,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
@@ -96,6 +98,30 @@ public class OriginDisplayScreen extends Screen {
         this.renderedBadges.clear();
         super.render(graphics, mouseX, mouseY, delta);
         this.renderOriginWindow(graphics, mouseX, mouseY, delta);
+        this.renderFeedbackHint(graphics);
+    }
+
+    private static final Component FEEDBACK_HINT = Component.translatable("better_origins.gui.feedback");
+    private static final int FEEDBACK_COLOR = 0xFFD45A;
+    private List<FormattedCharSequence> feedbackLines;
+    private int feedbackWidth = -1;
+
+    /** Small gold line at the bottom of the screen (or at the top, if there is no room) asking for feedback. */
+    protected void renderFeedbackHint(GuiGraphics graphics) {
+        int top = this.guiTop + WINDOW_HEIGHT;
+        for (GuiEventListener child : this.children())
+            if (child instanceof AbstractWidget widget && widget.visible) top = Math.max(top, widget.getY() + widget.getHeight());
+        if (this.feedbackLines == null || this.feedbackWidth != this.width) {
+            this.feedbackWidth = this.width;
+            this.feedbackLines = this.font.split(FEEDBACK_HINT, Math.max(100, this.width - 20));
+        }
+        List<FormattedCharSequence> lines = this.feedbackLines;
+        int y = this.height - 2 - lines.size() * 10;
+        if (y < top + 2) y = 3; // no room under the buttons (big GUI scale): put it at the top of the screen
+        for (FormattedCharSequence line : lines) {
+            graphics.drawCenteredString(this.font, line, this.width / 2, y, FEEDBACK_COLOR);
+            y += 10;
+        }
     }
 
     @Override
@@ -174,6 +200,15 @@ public class OriginDisplayScreen extends Screen {
         return (mouseX >= this.guiLeft + 156 && mouseX < this.guiLeft + 156 + 6) && (mouseY >= this.guiTop + scrollBarY && mouseY < this.guiTop + scrollBarY + 27);
     }
 
+    private void blitWindowTexture(GuiGraphics graphics, ResourceLocation texture, int z) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, z);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        graphics.blit(texture, this.guiLeft, this.guiTop, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+        graphics.pose().popPose();
+    }
+
     protected void renderBadgeTooltips(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         int widthLimit = this.width - mouseX - 24;
         if (this.isWithinWindowBoundaries(mouseX, mouseY))
@@ -189,7 +224,12 @@ public class OriginDisplayScreen extends Screen {
     }
 
     protected void renderOriginWindow(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        graphics.blitSprite(WINDOW_BACKGROUND, this.guiLeft, this.guiTop, -4, WINDOW_WIDTH, WINDOW_HEIGHT);
+        // Better Origins: window background and frame coloured like the origin, if it has a style texture
+        ResourceLocation styledOrigin = this.origin == null || this.isOriginRandom || this.origin.getKey() == null ? null : this.origin.getKey().location();
+        java.util.Optional<ResourceLocation> windowTexture = com.betterorigins.OriginStyles.window(styledOrigin);
+        java.util.Optional<ResourceLocation> borderTexture = com.betterorigins.OriginStyles.border(styledOrigin);
+        if (windowTexture.isPresent()) this.blitWindowTexture(graphics, windowTexture.get(), -4);
+        else graphics.blitSprite(WINDOW_BACKGROUND, this.guiLeft, this.guiTop, -4, WINDOW_WIDTH, WINDOW_HEIGHT);
 
         if (this.origin != null) {
             graphics.enableScissor(this.guiLeft, this.guiTop, this.guiLeft + WINDOW_WIDTH, this.guiTop + WINDOW_HEIGHT);
@@ -197,7 +237,8 @@ public class OriginDisplayScreen extends Screen {
             graphics.disableScissor();
         }
 
-        graphics.blitSprite(WINDOW_BORDER, this.guiLeft, this.guiTop, 2, WINDOW_WIDTH, WINDOW_HEIGHT);
+        if (borderTexture.isPresent()) this.blitWindowTexture(graphics, borderTexture.get(), 2);
+        else graphics.blitSprite(WINDOW_BORDER, this.guiLeft, this.guiTop, 2, WINDOW_WIDTH, WINDOW_HEIGHT);
         // Better Origins: coloured name strip for origins that have a style texture
         java.util.Optional<ResourceLocation> plate = this.origin == null || this.isOriginRandom || this.origin.getKey() == null
                 ? java.util.Optional.empty() : com.betterorigins.OriginStyles.plate(this.origin.getKey().location());
@@ -262,9 +303,12 @@ public class OriginDisplayScreen extends Screen {
         int textWidthLimit = WINDOW_WIDTH - 48;
         int x = this.guiLeft + 18;
         int y = this.guiTop + 45 - this.scrollPos;
+        // Better Origins: text colours of the origin's window style (dark text on light backgrounds)
+        com.betterorigins.OriginStyles.TextColors colors = com.betterorigins.OriginStyles.textColors(
+                this.isOriginRandom || this.origin.getKey() == null ? null : this.origin.getKey().location());
 
         for (FormattedCharSequence descriptionLine : this.font.split(Origin.getDescription(this.getCurrentOrigin()), textWidthLimit)) {
-            graphics.drawString(this.font, descriptionLine, x + 2, y, 0xCCCCCC);
+            graphics.drawString(this.font, descriptionLine, x + 2, y, colors.text(), colors.shadow());
             y += 12;
         }
 
@@ -272,7 +316,7 @@ public class OriginDisplayScreen extends Screen {
         if (this.isOriginRandom) {
             for (FormattedCharSequence randomOriginLine : this.font.split(this.randomOriginText, textWidthLimit)) {
                 y += 12;
-                graphics.drawString(this.font, randomOriginLine, x + 2, y, 0xCCCCCC);
+                graphics.drawString(this.font, randomOriginLine, x + 2, y, colors.text(), colors.shadow());
             }
             y += 14;
         } else {
@@ -283,7 +327,7 @@ public class OriginDisplayScreen extends Screen {
                 int powerNameWidth = this.font.width(powerName.getLast());
 
                 for (FormattedCharSequence powerNameLine : powerName) {
-                    graphics.drawString(this.font, powerNameLine, x, y, 0xFFFFFF);
+                    graphics.drawString(this.font, powerNameLine, x, y, colors.title(), colors.shadow());
                     y += 12;
                 }
                 y -= 12;
@@ -309,7 +353,7 @@ public class OriginDisplayScreen extends Screen {
                 y += badgeOffsetY * 10;
                 for (FormattedCharSequence powerDescriptionLine : this.font.split(power.getDescription(access), textWidthLimit)) {
                     y += 12;
-                    graphics.drawString(this.font, powerDescriptionLine, x + 2, y, 0xCCCCCC);
+                    graphics.drawString(this.font, powerDescriptionLine, x + 2, y, colors.text(), colors.shadow());
                 }
                 y += 20;
             }

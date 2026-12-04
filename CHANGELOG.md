@@ -2,6 +2,21 @@
 
 All versions are for Minecraft 1.21.1 (NeoForge). File names: `better_origins-1.21.1-<version>.jar`.
 
+## 0.10.0
+- Shulk: the Hoarder inventory is no longer lost when you change origin: the items are kept safe and come back in
+  the same slots when you become a Shulk again (also kept on death meanwhile). Inventory powers have a working
+  `recoverable` option (default off; on for the Shulk).
+- Blazeborn: Lava Sight, you see up to 32 blocks through lava (was about 1).
+- Blazeborn: Lava Swimmer, you swim in lava like in water, at the same speed (sprint-swimming, sinking with sneak).
+- Blazeborn: Fire Immunity now also means you never catch fire, so flames no longer cover your screen (or show on
+  you in third person).
+- Blazeborn: Fireball cooldown 1.5 s (was 3 s).
+- Superior Bat: 9 hearts (was 8).
+- Origin window: each origin has its own window background (a dark, soft version of its colours) and a frame in
+  its colour, in the choose-origin and view-origin screens; the Angel has a white window with dark gold text.
+  Resource packs can change them like the other origin style textures (text colours in `<origin>_text.json`).
+- Origin screens: a small line at the bottom asks for bug reports, ideas and new origins in the CurseForge comments.
+
 ## 0.9.3
 - Shulk: Levitation Burst makes the targets levitate for 5 seconds (was 3).
 - The Perfect Human: Adrenaline costs 7 levels (was 10) and the crash lasts 15 s (was 90 s), so Adrenaline is ready
